@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary Entry Result</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .result-container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 40px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .result-header h1 {
+      font-size: 2.5em;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #666;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #555;
+      transform: translateY(-2px);
+    }
+
+    .result-content {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="result-container">
+    <div class="result-header">
+      <h1 id="entry-title">Diary Entry #</h1>
+    </div>
+    
+    <div class="result-content" id="result-content">
+      <!-- Lines will be inserted here -->
+    </div>
+
+    <div style="text-align: center;">
+      <a href="index.html" class="back-button">← Create Another Entry</a>
+    </div>
+  </div>
+
+  <script>
+    // Retrieve the stored diary entry data
+    const data = JSON.parse(sessionStorage.getItem('diaryEntry'));
+
+    if (data) {
+      // Set the title
+      document.getElementById('entry-title').textContent = `Diary Entry #${data.number}`;
+
+      // Display the lines
+      let html = '';
+      data.lines.forEach((line, index) => {
+        html += `<div class="lyric-line ${line.class}" style="animation-delay: ${index * 0.1}s">${line.text}</div>`;
+      });
+
+      document.getElementById('result-content').innerHTML = html;
+    } else {
+      document.getElementById('entry-title').textContent = 'No Entry Found';
+      document.getElementById('result-content').innerHTML = '<p style="text-align: center;">Please go back and create a diary entry first.</p>';
+    }
+  </script>
+</body>
+</html>

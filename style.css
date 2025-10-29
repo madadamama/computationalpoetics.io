@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  margin-bottom: 30px;
+}
+
+.all_rows {
+  content: "";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  clear: both;
+  margin-bottom: 30px;
+}
+
+.all_columns {
+  float: left;
+  width: 20%;
+  padding: 12px;
+  min-height: 350px;
+  border: 1px solid #333;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.all_columns h2 {
+  margin-top: 0;
+  font-family: 'Courier New', Courier, monospace;
+  color: #fff;
+
+}
+
+.all_columns textarea {
+  width: 100%;
+  min-height: 250px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.all_columns textarea:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.controls {
+  text-align: center;
+  margin: 30px 0;
+}
+
+button {
+  stroke: #333;
+  padding: 15px 32px;
+  font-size: 18px;
+  border: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+}
+
+.output {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  min-height: 200px;
+}
+
+.output h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.lyric-line {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@keyframes fadeInSlide {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.song1 {
+  color: rgb(34, 143, 238); 
+}
+
+.song2 { 
+  color: rgb(55, 204, 90); 
+}
+
+.song3 { 
+  color:  rgb(247, 101, 78); 
+}
+
+.song4 {  
+  color: rgb(251, 248, 82); 
+}
+
+.song5 { 
+  color: rgb(186, 85, 211); 
+}

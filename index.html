@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Where What Why</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Who Where What Why</h1>
+
+    <div class="all_rows">
+      <div class="all_columns">
+        <h2 style="color: rgb(34, 143, 238);">Who do you miss today?</h2>
+        <textarea id="song1">Enter</textarea>
+      </div>
+
+      <div class="all_columns">
+        <h2 style="color: rgb(55, 204, 90);">What did you notice today?</h2>
+        <textarea id="song2">Enter</textarea>
+      </div>
+
+      <div class="all_columns">
+        <h2 style="color: rgb(247, 101, 78);">Who did you see today?</h2>
+        <textarea id="song3">Enter</textarea>
+      </div>
+
+      <div class="all_columns">
+        <h2 style="color: rgb(251, 248, 82);">What did you do today?</h2>
+        <textarea id="song4">Enter</textarea>
+      </div>
+
+      <div class="all_columns">
+        <h2 style="color: rgb(186, 85, 211);">How do you feel today?</h2>
+        <textarea id="song5">Enter</textarea>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="generateRandom()">Click Me</button>
+    </div>
+  </div>
+
+  <script>
+    function generateRandom() {
+      const songs = [
+        { id: 'song1', class: 'song1', name: 'Diary Entry 1' },
+        { id: 'song2', class: 'song2', name: 'Diary Entry 2' },
+        { id: 'song3', class: 'song3', name: 'Diary Entry 3' },
+        { id: 'song4', class: 'song4', name: 'Diary Entry 4' },
+        { id: 'song5', class: 'song5', name: 'Diary Entry 5' }
+      ];
+
+      let allLines = [];
+
+      songs.forEach(song => {
+        const text = document.getElementById(song.id).value;
+        const lines = text.split('\n').filter(line => line.trim() !== '');
+        lines.forEach(line => {
+          allLines.push({
+            text: line,
+            class: song.class,
+            name: song.name
+          });
+        });
+      });
+
+      if (allLines.length === 0) {
+        alert('Please add some text to the diary entries above!');
+        return;
+      }
+
+      // Shuffle the lines
+      for (let i = allLines.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allLines[i], allLines[j]] = [allLines[j], allLines[i]];
+      }
+
+      // Take a random number of lines (between 8 and all lines)
+      const numLines = Math.min(allLines.length, Math.floor(Math.random() * (allLines.length - 7)) + 8);
+      const selectedLines = allLines.slice(0, numLines);
+
+      // Generate a random diary entry number
+      const entryNumber = Math.floor(Math.random() * 1000) + 1;
+
+      // Store the data in sessionStorage
+      sessionStorage.setItem('diaryEntry', JSON.stringify({
+        number: entryNumber,
+        lines: selectedLines
+      }));
+
+      // Navigate to the result page
+      window.location.href = 'result.html';
+    }
+  </script>
+</body>
+</html>
